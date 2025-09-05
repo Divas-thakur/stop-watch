@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background-color: rgb(155, 82, 82);
+            color: white; */
+            background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+    color: #f5f5f5;
+
+        }
+        .container{
+            width: 70%;
+            height: 70vh;
+            /* background-color: pink; */
+        }
+
+        .container1{
+            width: 100%;
+            height: 45vh;
+            /* border: 1px solid green; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 100px;
+            gap: 20px;
+        }
+        .box{
+            position: relative;
+            /* background-color: red; */
+            width: 160px;
+        }
+
+        .spn{
+            position: absolute;
+            font-size: 20px;
+            bottom: -10px;
+            left: 50%;
+        }
+        .bottom{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background-color: turquoise; */
+            height: 25vh;
+            gap: 10px;
+        }
+        button{
+            width: 200px;
+            height: 50px;
+            border-radius: 10px;
+            border: none;
+        }
+        button:nth-child(1){
+            background-color: rgb(127, 182, 177);
+        }
+        button:nth-child(1):hover{
+            background-color: rgb(153, 153, 2);
+            color: white;
+        }
+        button:nth-child(2){
+            background-color: red;
+        }
+        button:nth-child(2):hover{
+            background-color: rgb(153, 30, 2);
+            color: white;
+        }
+        button:nth-child(3){
+            background-color: green;
+        }
+        button:nth-child(3):hover{
+            background-color: rgb(15, 153, 2);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+      <div class="container">
+      <div class="container1">
+        <div class="box">
+            <p><span id="hr">00</span> : <span class="spn">Hr</span></p>
+        </div>
+        <div class="box">
+            <p><span id="min">00</span> : <span class="spn">min</span></p>
+        </div>
+        <div class="box">
+            <p><span id="sec">00</span> : <span class="spn">sec</span></p>
+        </div>
+        <div class="box">
+            <p><span id="ms">00</span> <span class="spn">ms</span></p>
+        </div>
+    </div>
+
+    <div class="bottom">
+        <button onclick="startWatch()">Start</button>
+        <button onclick="stopWatch()">Stop</button>
+        <button onclick="handleReset()">Reset</button>
+    </div>
+  </div>
+
+
+ 
+
+
+  <script>
+
+        let hrtag = document.querySelector('#hr')
+        let mintag = document.querySelector('#min')
+        let sectag = document.querySelector('#sec')
+        let mstag = document.querySelector('#ms')
+
+        let msValue=0;
+        let secValue = 0;
+        let minValue = 0;
+        let hrValue = 0;
+
+        // let x;  //undefined
+    function startWatch(){
+
+       x =  setInterval(()=>{
+            // console.log("work")
+        msValue++;
+        if(msValue > 99){
+            msValue = 0;
+            secValue++;
+            
+            if(secValue > 59){
+                secValue = 0;
+                minValue++;
+
+                if(mintag > 59){
+                    hrValue++;
+                    hrtag.innerHTML = hrValue
+                }
+                
+                mintag . innerHTML = minValue
+            }
+
+            if(secValue < 10){
+                sectag.innerHTML = `0${secValue}`
+
+            }
+            else{
+                sectag.innerHTML = secValue;
+            }
+            
+        }
+        console.log(msValue)
+        mstag.innerHTML = msValue
+
+        },10)
+
+    }
+startWatch()
+    function stopWatch(){
+        // console.log("run")
+        clearInterval(x)
+    }
+function handleReset(){
+    //   console.log("run")
+         clearInterval(x);
+        msValue=0;
+        secValue = 0;
+        minValue = 0;
+        hrValue = 0;
+        mintag.innerHTML = '00'
+        hrtag.innerHTML = '00'
+        sectag.innerHTML = '00'
+        mstag.innerHTML = '00'
+
+}
+        
+    
+  </script>
+  </body>
+  </html>
